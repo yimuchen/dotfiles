@@ -2,10 +2,9 @@
 order = [ "Main" ]
 
     [bar.Main]
-    background_opacity = 0.5599999874830246
+    background_opacity = 0.6
     center = [ "date", "clock", "spacer_small", "worldclock_bar" ]
     end = [
-        "notifications",
         "tray",
         "clipboard",
         "spacer_small",
@@ -18,8 +17,7 @@ order = [ "Main" ]
         "brightness",
         "battery",
         "spacer_small",
-        "control-center",
-        "session"
+        "notifications",
     ]
     font_family = "Noto Sans CJK JP"
     margin_edge = 2
@@ -27,7 +25,7 @@ order = [ "Main" ]
     margin_opposite_edge = 2
     position = "bottom"
     shadow = false
-    start = [ "launcher", "spacer_small", "workspaces", "spacer_small", "power_profile", "cpu", "temp", "ram"]
+    start = [ "workspaces", "spacer_small", "cpu", "temp", "ram", "spacer_small", "power_profile"]
     widget_spacing = 10
 
 
@@ -38,20 +36,48 @@ position = "bottom_right"
 [plugins]
 enabled = [ "davemhammer/tailscale", "noctalia/world_clock", "icefish/phone-connect" ]
 
-[shell.animation]
-speed = 3.2
+[control_center]
+hidden_tabs = [ "weather" ]
+sidebar = "full"
+sidebar_section = "full"
 
-[shell.panel]
-transparency_mode = "soft"
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "power_profile"
+
+[shell]
+panel_anchor_bar = "Main"
+
+    [shell.animation]
+    speed = 3.2
+
+    [shell.launcher]
+    categories = false
+
+    [shell.panel]
+    clipboard_position = "auto"
+    transparency_mode = "soft"
+
+    [shell.screenshot]
+    confirm_region = true
+    directory = "/home/ensc/temp/Screenshots"
+
 
 [theme]
 builtin = "Nord"
 
-[wallpaper.default]
-path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"
+[wallpaper]
+directory = "/home/ensc/configurations/media/wallpaper"
+transition_duration = 500
 
-[wallpaper.last]
-path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"
+  [wallpaper.default]
+  path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"
+
 
 [widget.worldclock_bar]
 type = "noctalia/world_clock:bar"
@@ -71,6 +97,10 @@ type = "spacer"
 
 [widget.tailscale_status]
 type = "davemhammer/tailscale:status"
+
+[widget.tray]
+hidden = [ "nm-applet" ]
+pinned = [ "fcitx5" ]
 
 [widget.workspaces]
 focused_output_only = true
