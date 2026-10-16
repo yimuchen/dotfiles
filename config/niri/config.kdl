@@ -41,8 +41,6 @@ layout {
 }
 
 prefer-no-csd
-screenshot-path "~/temp/Screenshots/Screenshot_%Y%m%d_%H-%M-%S.png"
-
 
 animations {
   workspace-switch {
@@ -79,8 +77,8 @@ binds {
   Mod+Slash { spawn "wlr-which-key"; }
 
   // Suggested binds for running programs: terminal, app launcher, screen locker.
-  Mod+Space hotkey-overlay-title="Application picker" { spawn "wlr-which-key" "-k" "a"; }
-  Mod+Tab hotkey-overlay-title="List Open Application" { spawn "noctalia" "msg" "panel-open" "launcher" "/win"; }
+  Mod+Space hotkey-overlay-title="Application picker"    { spawn "wlr-which-key" "-k" "a"; }
+  Mod+Tab   hotkey-overlay-title="List Open Application" { spawn "noctalia" "msg" "panel-open" "launcher" "/win"; }
 
   XF86AudioRaiseVolume  allow-when-locked=true { spawn "noctalia" "msg" "volume-up" "5"; }
   XF86AudioLowerVolume  allow-when-locked=true { spawn "noctalia" "msg" "volume-down" "5"; }
@@ -117,26 +115,15 @@ binds {
   Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
   Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
   Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
-
-  // Alternatively, there are commands to move just a single window:
-  // Mod+Shift+Ctrl+Left  { move-window-to-monitor-left; }
-  // ...
-
-  // And you can also move a whole workspace to another monitor:
-  // Mod+Shift+Ctrl+Left  { move-workspace-to-monitor-left; }
-  // ...
-
-  Mod+Page_Down      { focus-workspace-down; }
-  Mod+Page_Up        { focus-workspace-up; }
-  Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
-  Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
-  Mod+Ctrl+U         { move-column-to-workspace-down; }
-  Mod+Ctrl+I         { move-column-to-workspace-up; }
+  Mod+Page_Down        { focus-workspace-down; }
+  Mod+Page_Up          { focus-workspace-up; }
+  Mod+Ctrl+Page_Down   { move-column-to-workspace-down; }
+  Mod+Ctrl+Page_Up     { move-column-to-workspace-up; }
+  Mod+Ctrl+U           { move-column-to-workspace-down; }
+  Mod+Ctrl+I           { move-column-to-workspace-up; }
 
   // Alternatively, there are commands to move just a single window:
   // Mod+Ctrl+Page_Down { move-window-to-workspace-down; }
-  // ...
-
   Mod+Shift+Page_Down { move-workspace-down; }
   Mod+Shift+Page_Up   { move-workspace-up; }
   Mod+Shift+U         { move-workspace-down; }
@@ -167,7 +154,7 @@ binds {
   // If the window is alone, they will consume it into the nearby column to the side.
   // If the window is already in a column, they will expel it out.
   Mod+BracketLeft  { spawn "~/.config/dot-bin/local/niri_helper.py" "quick_split" "left";  }
-  Mod+BracketRight  { spawn "~/.config/dot-bin/local/niri_helper.py" "quick_split" "right";  }
+  Mod+BracketRight { spawn "~/.config/dot-bin/local/niri_helper.py" "quick_split" "right";  }
 
   // Consume one window from the right to the bottom of the focused column.
   Mod+Comma  { consume-window-into-column; }
@@ -184,23 +171,13 @@ binds {
   // Makes the column "fill the rest of the space".
   Mod+Ctrl+F { expand-column-to-available-width; }
 
+  // Column motions
   Mod+C { center-column; }
-
-  // Center all fully visible columns on screen.
   Mod+Ctrl+C { center-visible-columns; }
 
-  // Finer width adjustments.
-  // This command can also:
-  // * set width in pixels: "1000"
-  // * adjust width in pixels: "-5" or "+5"
-  // * set width as a percentage of screen width: "25%"
-  // * adjust width as a percentage of screen width: "-10%" or "+10%"
-  // Pixel sizes use logical, or scaled, pixels. I.e. on an output with scale 2.0,
-  // set-column-width "100" will make the column occupy 200 physical screen pixels.
+  // Window size adjustments
   Mod+Minus { set-column-width "-5%"; }
   Mod+Equal { set-column-width "+5%"; }
-
-  // Finer height adjustments when in column with other windows.
   Mod+Shift+Minus { set-window-height "-5%"; }
   Mod+Shift+Equal { set-window-height "+5%"; }
 
@@ -208,9 +185,8 @@ binds {
   Mod+V       { toggle-window-floating; }
   Mod+Shift+V { switch-focus-between-floating-and-tiling; }
 
-  Print { screenshot; }
-  Ctrl+Print { screenshot-screen; }
-  Alt+Print { screenshot-window; }
+  Print      { spawn "noctalia" "msg" "screenshot-annotate"; }
+  Ctrl+Print { spawn "noctalia" "msg" "screenshot-fullscreen"; }
 
   // Applications such as remote-desktop clients and software KVM switches may
   // request that niri stops processing the keyboard shortcuts defined here
