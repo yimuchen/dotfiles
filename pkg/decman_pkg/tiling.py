@@ -29,7 +29,7 @@ class NiriConfig(decman.Module):
         return {"wlr-which-key"}
 
     def files(self) -> dict[str, decman.File]:
-        return {**self.noctalia_settings, **self.completion_files}
+        return {**self.completion_files}
 
     @property
     def completion_files(self) -> dict[str, decman.File]:
@@ -47,19 +47,3 @@ class NiriConfig(decman.Module):
                 owner=user.username,
             ),
         }
-
-    @property
-    def noctalia_settings_path(self) -> str:
-        return os.path.join(user.state_path, "noctalia/settings.toml")
-
-    @property
-    def noctalia_settings(self) -> dict[str, decman.File]:
-        settings = decman_utils.common.TOMLExp(
-            user=user.username,
-            group=user.username,
-            target_path=self.noctalia_settings_path,
-            ref_path=self.noctalia_settings_path,
-        )
-        settings.update_from_fragment(_frag_target("noctalia/settings.toml"))
-
-        return settings.to_decman()
