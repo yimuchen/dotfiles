@@ -52,6 +52,7 @@ sidebar_section = "full"
 
 [shell]
 panel_anchor_bar = "Main"
+font_family = "Noto Sans CJK JP"
 
     [shell.animation]
     speed = 3.2
