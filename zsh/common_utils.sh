@@ -36,7 +36,7 @@ bindkey -M viins '\eh' fzf-history-widget
 alias -- icat='fzf_img_preview'
 
 function img-browse() {
-  find . -name '*.pdf' -o -name '*.png' -o -name '*.jpg' -o -name '*.svg' |
+  find . -name '*.pdf' -o -name '*.png' -o -name '*.jpg' -o -name '*.JPG' -o -name '*.svg' |
     fzf --preview 'fzf_img_preview {}' --preview-window=right,65%
 }
 
