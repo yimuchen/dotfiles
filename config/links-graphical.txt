@@ -4,7 +4,6 @@
 ./xdg-desktop-portal/        $HOME/.config/xdg-desktop-portal
 ./ghostty/                   $HOME/.config/ghostty
 ./zen/chrome/userChrome.css  $HOME/.zen/enscProfile/chrome/userChrome.css
-./kwinrulesrc                $HOME/.config/kwinrulesrc
 ./niri                       $HOME/.config/niri
 ./wlr-which-key/             $HOME/.config/wlr-which-key
 ./noctalia                   $HOME/.config/noctalia
