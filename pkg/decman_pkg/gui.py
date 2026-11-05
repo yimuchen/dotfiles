@@ -249,34 +249,39 @@ class Media(decman.Module):
 
     # Musescore related fixes
     def musescore_user_config(self) -> dict[str, decman.File]:
-        musescore_config = decman_utils.ConfExp(
-            target_path=os.path.join(user.config_path, "MuseScore/MuseScore4.ini"),
-            ref_path=os.path.join(user.config_path, "MuseScore/MuseScore4.ini"),
-            user=user.username,
-        )
-        musescore_config.update_from_fragment(
-            os.path.join(
-                user.config_source_dir, "config/fragments/MuseScore/MuseScore4.ini"
+        user_config_path = os.path.join(user.config_path, "MuseScore/MuseScore4.ini")
+        if os.path.exists(user_config_path):
+            musescore_config = decman_utils.ConfExp(
+                target_path=user_config_path,
+                ref_path=user_config_path,
+                user=user.username,
             )
-        )
-        return musescore_config.to_decman()
+            musescore_config.update_from_fragment(
+                os.path.join(
+                    user.config_source_dir, "config/fragments/MuseScore/MuseScore4.ini"
+                )
+            )
+            return musescore_config.to_decman()
+        return {}
 
     def musescore_fcitx_desktop(self) -> dict[str, decman.File]:
         # Fix found here https://github.com/musescore/MuseScore/issues/31994#issuecomment-4363325737
         DESKTOP_PATH = "/usr/share/applications/org.musescore.MuseScore.desktop"
-        cmd = [
-            "/usr/bin/env",
-            "QT_PLUGIN_PATH=/usr/lib/x86_64-linux-gnu/qt6/plugins",
-            "QT_QPA_PLATFORM=xcb",
-            "QT_IM_MODULE=fcitx",
-            "mscore",
-            "%U",
-        ]
-        musescore_desktop = decman_utils.ConfExp(
-            target_path=DESKTOP_PATH, ref_path=DESKTOP_PATH
-        )
-        musescore_desktop["Desktop Entry"]["Exec"] = " ".join(cmd)
-        return musescore_desktop.to_decman()
+        if os.path.exists(DESKTOP_PATH):
+            cmd = [
+                "/usr/bin/env",
+                "QT_PLUGIN_PATH=/usr/lib/x86_64-linux-gnu/qt6/plugins",
+                "QT_QPA_PLATFORM=xcb",
+                "QT_IM_MODULE=fcitx",
+                "mscore",
+                "%U",
+            ]
+            musescore_desktop = decman_utils.ConfExp(
+                target_path=DESKTOP_PATH, ref_path=DESKTOP_PATH
+            )
+            musescore_desktop["Desktop Entry"]["Exec"] = " ".join(cmd)
+            return musescore_desktop.to_decman()
+        return {}
 
 
 class MiscTools(decman.Module):
