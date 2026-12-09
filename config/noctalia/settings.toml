@@ -25,7 +25,7 @@ order = [ "Main" ]
     margin_opposite_edge = 2
     position = "bottom"
     shadow = false
-    start = [ "workspaces", "spacer_small", "cpu", "temp", "ram", "spacer_small", "power_profile"]
+    start = [ "power_profile", "cpu", "temp", "ram", "spacer_small", "preview" ]
     widget_spacing = 10
 
 
@@ -34,7 +34,7 @@ background_opacity = 0.85
 position = "bottom_right"
 
 [plugins]
-enabled = [ "davemhammer/tailscale", "noctalia/world_clock", "icefish/phone-connect" ]
+enabled = [ "davemhammer/tailscale", "noctalia/world_clock", "icefish/phone-connect", "teagar/niri-workspace-preview" ]
 
 [control_center]
 hidden_tabs = [ "weather" ]
@@ -109,3 +109,16 @@ hide_when_empty = true
 label_source = "name"
 labels_only_when_occupied = true
 style = "focus_hint"
+
+[widget.cpu]
+# Forcing minimum size to fix a size
+label_min_width = 45
+
+[widget.ram]
+label_min_width = 60
+
+[widget.temp]
+label_min_width = 45
+
+[widget.preview]
+type = "teagar/niri-workspace-preview:preview"
