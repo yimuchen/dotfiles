@@ -3,7 +3,7 @@ theme = Nord
 font-family = "JetBrainsMono Nerd Font"
 auto-update = off
 background-opacity = 0.93
-maximize = true
+# maximize = true
 scrollback-limit = 16777216
 # Forcing the cursor and disabling shell-integration
 cursor-style = block

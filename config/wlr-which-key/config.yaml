@@ -71,6 +71,9 @@ menu:
       - key: "p"
         desc: "󰥠 Player (Elisa)"
         cmd: ~/.config/dot-bin/local/niri_helper.py launch_single org.kde.elisa
+      - key: "c"
+        desc: " Credentials"
+        cmd: ghostty --class="picker.term.bitwarden" --title="Credentials Picker" -e ~/.config/dot-bin/local/bw_run.py copypass
       - key: "s"
         desc: " Steam"
         cmd: ~/.config/dot-bin/local/niri_helper.py launch_single steam

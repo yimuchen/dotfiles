@@ -21,6 +21,23 @@ scriptizer = scriptize.Scriptizer(
         with the `bw login` method. """,
 )
 
+
+"""
+Getting the information for the window on loading
+"""
+
+
+def __get_niri_json(cmd):
+    return json.loads(subprocess.check_output(cmd).decode("utf-8"))
+
+
+def picker_unfocus():
+    win_info = __get_niri_json(["niri", "msg", "--json", "focused-window"])
+    is_picker = win_info["app_id"].startswith("picker.term")
+    if is_picker:
+        subprocess.run(["niri", "msg", "action", "focus-tiling"])
+
+
 """
 General functions for selecting credentials from Bitwarden CLI method. These
 will not be exposed for user interaction
@@ -180,7 +197,7 @@ def voms():
 
 
 @scriptizer.register_function
-def copypass(target: str | None):
+def copypass(target: str | None, height: int = 15):
     """
     Browsing through the login credentials, copying the password to the Wayland clipboard
 
@@ -213,7 +230,7 @@ def copypass(target: str | None):
                     "reverse",
                     "--border",
                     "--height",
-                    "15",
+                    str(height),
                     "--preview",
                     "jq --arg a {} -C -r '.[] | select(.name == $a)'  " + temp.name,
                 ]
@@ -240,6 +257,7 @@ def copypass(target: str | None):
                 f"\rCopied password of [{select}], clearing clipboard in {t} seconds...",
                 end="",
             )
+            picker_unfocus()
             time.sleep(1)
     except KeyboardInterrupt:
         pass
